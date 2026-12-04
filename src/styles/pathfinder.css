@@ -26,7 +26,8 @@
 .D .tier .ln{margin-top:8px;min-height:3.2em}
 .D .tier .rate{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);font-size:16px;color:var(--mut)}
 .D .tier .rate b{display:block;font:600 44px/1 Raleway,Arial,sans-serif;letter-spacing:-.02em;color:var(--fg);margin-bottom:6px}
-.D .tier ul{margin-top:22px;display:grid;gap:10px}
+.D .tier ul{margin-top:22px;padding-top:22px;border-top:1px solid var(--line);display:grid;gap:10px}
+.D .tier.dk ul{border-color:rgb(245 235 221/.25)}
 .D .tier li{position:relative;padding-left:20px;font-size:16px;line-height:1.45}
 .D .tier li:before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:#F4A855}
 .D .tier.dk{background:#505B4D;border-color:#505B4D;color:#F5EBDD}
