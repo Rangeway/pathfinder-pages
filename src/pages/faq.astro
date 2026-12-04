@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/Base.astro";
+import { LINKS } from "../config";
+
+const groups = [
+  {
+    title: "The basics",
+    items: [
+      { q: "Is Pathfinder Rewards open yet?", a: ["Pathfinder isn't open yet. It's in development with Nerava, and enrollment opens when the first Rangeway locations are ready. <a href=\"/#updates\">Leave your email</a> and we'll tell you when."] },
+      { q: "What does it cost?", a: ["Pathfinder is free to join, and status is earned through charging rather than a paid subscription."] },
+      { q: "Do I need an app?", a: ["No. Charging at Rangeway is planned to be app-free, and Pathfinder works fully in your phone's browser. A wallet pass is optional, and a dedicated app may come later for people who want extra features like ordering ahead."] },
+      { q: "Do members pay a different charging rate?", a: ["No. Every guest pays the same base charging rate. Pathfinder returns value afterward as credits, points, and benefits."] },
+      { q: "Where can I earn and use points?", a: ["At Rangeway locations and with participating businesses on site. Your balance is network-wide, so points earned at one location work at another."] },
+    ],
+  },
+  {
+    title: "Earning and spending",
+    items: [
+      { q: "How do I join?", a: ["Scan the code on the charger or its screen, then sign in with Apple, Google, or your phone number. You can also join ahead of your first visit once enrollment opens."] },
+      { q: "If I join while I'm charging, does that session count?", a: ["Yes. Like enrolling in a hotel program at check-in, the visit you're on counts toward your first points."] },
+      { q: "When do points show up?", a: ["You can watch points build during the session. They're confirmed in your balance once the session settles."] },
+      { q: "Can I combine rewards?", a: ["Yes. Credits and benefits are designed to stack on the same purchase, and any unused value stays in your balance."] },
+      { q: "How do tiers work?", a: ["There are four: Explorer, Voyager, Pioneer, and Trailblazer. You move up by charging sessions or energy delivered over a rolling twelve months, whichever threshold you reach first. Trailblazer is by invitation. <a href=\"/tiers\">Compare tiers</a>."] },
+      { q: "Something went wrong during my visit. What happens?", a: ["Let us know. Our team can add points to your account to make it right, the way a good hotel handles a rough stay. Reach us at <a href=\"mailto:hello@rangeway.co\">hello@rangeway.co</a>."] },
+    ],
+  },
+  {
+    title: "Privacy and partners",
+    items: [
+      { q: "What happens to visits from before I joined?", a: ["They stay off your account. Your membership starts the day you choose to join, and we don't look back through earlier visits."] },
+      { q: "Do I have to connect my car?", a: ["No. Connecting a vehicle is optional and is planned to unlock convenience features later, such as being recognized automatically when you plug in."] },
+      { q: "Who is Nerava?", id: "nerava", a: ["Nerava builds software that connects EV charging with the businesses around it. We're building Pathfinder with Nerava: their platform is designed to verify charging sessions, keep your points balance, and connect the program to chargers and businesses. Rangeway designs the program, chooses the rewards, and owns the guest relationship."] },
+      { q: "I run a business near a charger. Can I take part?", a: ["We'd like to hear from you. See <a href=\"/partners\">Partners</a> or send us a note there."] },
+    ],
+  },
+];
+---
+
+<Base title="FAQ · Pathfinder Rewards" description="Answers about Pathfinder Rewards: cost, apps, tiers, earning and spending points, privacy, and Nerava.">
+<section class="ph"><div class="w"><h1>Questions, answered.</h1><p>If you don't see yours here, write to <a class="tl" href={`mailto:hello@rangeway.co?subject=Pathfinder%20question`}>hello@rangeway.co</a>.</p></div></section>
+<section><div class="w"><div class="faq">
+{groups.map((g) => (
+  <>
+    <h2>{g.title}</h2>
+    {g.items.map((it) => (
+      <details id={it.id}>
+        <summary>{it.q}</summary>
+        {it.a.map((p) => <p set:html={p} />)}
+      </details>
+    ))}
+  </>
+))}
+</div></div></section>
+<section class="close"><h2>Want to hear when Pathfinder opens?</h2><div class="cta"><a class="sm" href="/#updates">Get updates</a><a class="ol" href={LINKS.rangeway} target="_blank" rel="noopener noreferrer">Visit Rangeway</a></div></section>
+</Base>

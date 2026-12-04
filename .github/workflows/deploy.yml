@@ -3,10 +3,12 @@ name: Build & publish for VPS pull-deploy
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
-  group: deploy-pathfinder
+  group: deploy-pathfinder-${{ github.event_name == 'pull_request' && github.ref || 'production' }}
   cancel-in-progress: true
 
 permissions:
@@ -15,27 +17,30 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
-      - uses: ruby/setup-ruby@v1
+      - uses: actions/setup-node@v4
         with:
-          ruby-version: '3.3'
-          bundler-cache: true
+          node-version: 22
+          cache: npm
 
-      - name: Build
-        env:
-          JEKYLL_ENV: production
-        run: bundle exec jekyll build
+      - name: Check and build
+        run: |
+          npm ci
+          npm run check
+          npm run build
 
       # The VPS polls deploy-dist and syncs it into /var/www/pathfinder-pages.
       # CI does not connect to the VPS because GitHub runner connections are
       # intermittently dropped by the hosting provider's network edge.
-      - name: Publish _site to deploy-dist branch
+      - name: Publish dist to deploy-dist branch
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cd _site
+          cd dist
           git init -q -b deploy-dist
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -7,7 +7,7 @@ Hosting: Rangeway Hostinger VPS at `72.60.71.39`, served by Nginx from `/var/www
 ## Deployment path
 
 1. Push to `main`.
-2. GitHub Actions builds Jekyll and publishes `_site` to the repository's `deploy-dist` branch.
+2. GitHub Actions runs `npm ci`, `npm run check`, and `npm run build`, then publishes `dist/` to the repository's `deploy-dist` branch. Pull requests build and check only.
 3. The VPS service `rangeway-deploy.timer` checks that branch every two minutes.
 4. `/usr/local/bin/rangeway-pull-deploy` syncs it into `/var/www/pathfinder-pages/`.
 
@@ -26,3 +26,7 @@ Hosting: Rangeway Hostinger VPS at `72.60.71.39`, served by Nginx from `/var/www
 ```text
 pathfinder-pages /var/www/pathfinder-pages
 ```
+
+## Retired files
+
+The Jekyll site and its `playbook.html` were removed in the December 2026 rebuild. If `/usr/local/bin/rangeway-pull-deploy` syncs without deleting, remove `/var/www/pathfinder-pages/playbook.html` and the old `assets/`, `images/`, and `beta/` folders on the server so they stop being served.

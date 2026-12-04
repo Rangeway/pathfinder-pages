@@ -1,0 +1,105 @@
+/* Pathfinder Rewards additions to the Rangeway "Quiet" system (global.css is copied from rangeway-pages unchanged). */
+
+/* Logo: mark plus wordmark, sized to sit where the Rangeway wordmark sits. */
+.pf-logo{display:inline-flex;align-items:center;gap:11px;white-space:nowrap;font:700 19px/1 Raleway,Arial,sans-serif;letter-spacing:-.015em}
+.pf-logo svg{width:30px;height:30px;flex:none;overflow:visible}
+.D .top .logo,.D .menu .mtop .logo,.D .fb .logo{width:auto;height:auto;display:inline-flex}
+.D .fb .pf-logo{font-size:21px}
+.D .fb .pf-logo svg{width:34px;height:34px}
+.D .byline{margin-top:16px;font-size:16px;opacity:.82}
+.D .menu .mtop .pf-logo{font-size:18px}
+
+/* Header call to action, desktop only. */
+.D .top .right{gap:18px}
+.D .hdr-cta{min-height:40px;padding:0 18px;font-size:14px}
+
+/* Numbered steps. */
+.D .steps div{position:relative}
+.D .steps .n{display:block;font:600 15px/1 'Source Sans 3',Arial,sans-serif;color:var(--sage-text);margin-bottom:14px;letter-spacing:.02em}
+
+/* Tier cards. */
+.D .tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:60px}
+.D .tier{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:32px 28px 30px}
+.D .tier .tk{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;color:var(--mut)}
+.D .tier .dot{width:14px;height:14px;border-radius:50%;background:var(--tc);box-shadow:0 0 0 4px color-mix(in srgb,var(--tc) 22%,transparent)}
+.D .tier h3{font-size:28px;margin-top:26px}
+.D .tier .ln{margin-top:8px;min-height:3.2em}
+.D .tier .rate{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);font-size:16px;color:var(--mut)}
+.D .tier .rate b{display:block;font:600 44px/1 Raleway,Arial,sans-serif;letter-spacing:-.02em;color:var(--fg);margin-bottom:6px}
+.D .tier ul{margin-top:22px;display:grid;gap:10px}
+.D .tier li{position:relative;padding-left:20px;font-size:16px;line-height:1.45}
+.D .tier li:before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:#F4A855}
+.D .tier.dk{background:#505B4D;border-color:#505B4D;color:#F5EBDD}
+.D .tier.dk .tk,.D .tier.dk .rate{color:rgb(245 235 221/.82)}
+.D .tier.dk .rate b{color:#F5EBDD}
+.D .tier.dk .ln{color:#E3D5BF}
+.D .tier.dk .rate{border-color:rgb(245 235 221/.25)}
+.t-explorer{--tc:#B7C3B2}
+.t-voyager{--tc:#7E8F7A}
+.t-pioneer{--tc:#F4A855}
+.t-trailblazer{--tc:#F5EBDD}
+.D .note{max-width:780px;margin:32px auto 0;text-align:center;font-size:15px;color:var(--mut)}
+
+/* Built with Nerava band. */
+.D .nv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:56px;align-items:center;max-width:1040px;margin:0 auto}
+.D .nv .mk{width:132px;height:132px;border-radius:24px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;background:var(--card)}
+.D .nv .mk img{width:58px;height:58px;filter:var(--logo);opacity:.85}
+.D .nv h2{font-size:34px}
+.D .nv p{margin-top:16px}
+.D .nv .tl{margin-top:16px}
+
+/* Sign-up card. */
+.D .upd{max-width:880px;margin:0 auto}
+.D .upd .card h2{font-size:34px}
+.D .upd .card > p{margin-top:12px}
+
+/* FAQ. */
+.D .faq{max-width:860px;margin:64px auto 0}
+.D .faq h2{font-size:27px;margin:72px 0 6px}
+.D .faq h2:first-child{margin-top:0}
+.D .faq details{border-top:1px solid var(--line)}
+.D .faq details:last-of-type{border-bottom:1px solid var(--line)}
+.D .faq summary{display:flex;justify-content:space-between;align-items:center;gap:24px;cursor:pointer;list-style:none;padding:24px 0;font:600 20px/1.3 Raleway,Arial,sans-serif;letter-spacing:-.01em}
+.D .faq summary::-webkit-details-marker{display:none}
+.D .faq summary:after{content:"";flex:none;width:12px;height:12px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
+.D .faq details[open] summary:after{transform:rotate(-135deg) translate(-3px,-3px)}
+.D .faq details p{padding:0 48px 26px 0;color:var(--mut);font-size:17px}
+.D .faq details p + p{margin-top:-12px}
+.D .faq a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* Panel list. */
+.D .panel ul.pl{margin-top:26px;display:grid;gap:12px}
+.D .panel ul.pl li{position:relative;padding-left:22px}
+.D .panel ul.pl li:before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:#F4A855}
+
+/* Later badge for features that follow the first release. */
+.D .lt{display:inline-block;margin-left:10px;padding:3px 9px;border:1px solid var(--line-strong);border-radius:999px;font:600 12px/1.2 'Source Sans 3',Arial,sans-serif;vertical-align:middle;color:var(--mut)}
+
+@media (max-width:1180px){
+.D .top nav{gap:24px}
+.D .tiers{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:761px) and (max-width:1000px){
+.D .top nav{gap:22px;font-size:14px}
+}
+@media (max-width:760px){
+.pf-logo{font-size:17px;gap:9px}
+.pf-logo svg{width:26px;height:26px}
+.D .hdr-cta{display:none}
+.D .tiers{grid-template-columns:minmax(0,1fr);margin-top:36px;gap:16px}
+.D .tier{padding:26px 22px}
+.D .tier .ln{min-height:0}
+.D .tier h3{margin-top:18px}
+.D .nv{grid-template-columns:minmax(0,1fr);gap:24px;text-align:left}
+.D .nv .mk{width:96px;height:96px;border-radius:18px}
+.D .nv h2{font-size:27px}
+.D .upd .card h2{font-size:26px}
+.D .faq{margin-top:40px}
+.D .faq h2{font-size:23px;margin-top:52px}
+.D .faq summary{font-size:18px;padding:20px 0}
+.D .faq details p{padding-right:0}
+}
+
+/* Home hero headline breaks after "the" on wide screens; phones balance it on their own. */
+.D .hero.nb .ht h1.hl{max-width:9.6em}
+@media (max-width:760px){.D .hero.nb .ht h1.hl{max-width:none}}

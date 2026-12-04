@@ -1,0 +1,42 @@
+---
+import { SITE, FORM_ACTION } from "../config";
+
+interface Props {
+  partner?: boolean;
+}
+const { partner = false } = Astro.props;
+---
+
+<section class="sec" id={partner ? "talk" : "updates"}><div class="w"><div class="upd"><div class="card">
+{partner ? (
+  <>
+    <h2>Start a partner conversation.</h2>
+    <p class="mut">Tell us about your business and the drivers who stop there. A person reads every note, and we reply within two business days.</p>
+  </>
+) : (
+  <>
+    <h2>Hear when Pathfinder opens.</h2>
+    <p class="mut">Leave your email and we'll write when enrollment opens and when new Rangeway locations are ready. We won't send anything else, and you can opt out anytime.</p>
+  </>
+)}
+<form action={FORM_ACTION} method="POST">
+<input type="hidden" name="_subject" value={partner ? "Pathfinder Rewards partner inquiry" : "Pathfinder Rewards updates sign-up"}>
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value={`${SITE.origin}/thanks`}>
+<input type="hidden" name="source" value="pathfinder.rangeway.co">
+<input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="row"><label><span>Name</span><input type="text" name="name" autocomplete="name" required></label><label><span>Email</span><input type="email" name="email" autocomplete="email" required></label></div>
+{partner ? (
+  <>
+    <div class="row"><label><span>Business</span><input type="text" name="business" autocomplete="organization" required></label><label><span>Type of business</span><select name="type" required><option value="">Select one</option><option>Cafe or restaurant</option><option>Retail or convenience</option><option>Hotel or lodging</option><option>Charging operator</option><option>Fleet</option><option>Other</option></select></label></div>
+    <label><span>Message</span><textarea name="message" rows="5" required></textarea></label>
+    <button class="sm" type="submit">Send note</button>
+  </>
+) : (
+  <>
+    <label><span>Where do you usually drive? (optional)</span><input type="text" name="region" placeholder="Los Angeles to Las Vegas, for example"></label>
+    <button class="sm" type="submit">Keep me posted</button>
+  </>
+)}
+</form></div></div></div></section>
