@@ -1,68 +1,37 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for working in this repository.
 
-## Project Overview
+## Project
 
-Pathfinder Rewards is a Jekyll-powered static website for a loyalty program serving EV drivers. Hosted on the Rangeway VPS at pathfinder.rangeway.co.
+Pathfinder Rewards is Rangeway's loyalty program for EV drivers, in development with Nerava. This repository is the public site at https://pathfinder.rangeway.co, built with Astro as a static site.
 
-## Development Commands
+## Design
+
+The site uses the same "Quiet" design system as rangeway.co (repository `rangeway-pages`).
+
+- `src/styles/global.css` is copied unchanged from `rangeway-pages/src/styles/global.css`. When the Rangeway site's styles change, copy the file again rather than editing it here.
+- `src/styles/pathfinder.css` holds the Pathfinder additions (logo, tier cards, FAQ, Nerava band, sign-up card).
+- The header and footer follow `rangeway-pages` component structure, including the header that contracts into a glass capsule on scroll.
+- Light and dark mode follow the visitor's device setting.
+- Photos in `public/images/photos` are concept renderings copied from `rangeway-pages`.
+- Brand assets for the Pathfinder mark and lockups are in `pathfinder-assets/`.
+
+## Copy rules
+
+Pathfinder is pre-launch. Describe features as planned or in development. Do not say the program is live, open for enrollment, or operating at any location. Do not name sites that lack site control and permitting clarity. Nerava may be named as the company Pathfinder is being built with. Follow Rangeway voice rules: no em dashes, no sentences starting with "And", lowercase "driver's lounge", Waystation is unstaffed and Basecamp is staffed.
+
+## Commands
 
 ```bash
-# Install dependencies
-bundle install --path vendor/bundle
-
-# Build the site
-bundle exec jekyll build
-
-# Serve locally with live reload (http://localhost:4000)
-bundle exec jekyll serve
+npm install
+npm run dev      # local server at http://localhost:4321
+npm run check    # type and template checks
+npm run build    # static output in dist/
 ```
 
-**Deployment:** Pushes to `main` build the site in GitHub Actions and publish it to the `deploy-dist` branch. The Rangeway VPS pulls that branch on its deployment timer and serves it with Nginx. See `DEPLOY.md`.
+## Deployment
 
-## Architecture
+Pushes to `main` run `.github/workflows/deploy.yml`, which builds the site and force-pushes `dist/` to the `deploy-dist` branch. The Rangeway VPS pulls that branch on its deployment timer and serves it with Nginx. Pull requests build and check without publishing. See `DEPLOY.md`.
 
-### Layout System
-- `_layouts/default.html` - Base template wrapping all pages
-- `_includes/header.html` - Navigation, meta tags, Font Awesome, analytics (Tinylytics)
-- `_includes/footer.html` - Footer content and scripts
-
-### Page-Specific Assets
-Pages can include custom stylesheets and scripts via front matter:
-```yaml
----
-layout: default
-title: Page Title
-stylesheet: /assets/css/custom.css
-script: /assets/js/custom.js
----
-```
-
-### Key Pages
-- `index.html` - Landing page with hero, tier showcase, benefits
-- `playbook.html` - Internal documentation with dual-pane layout (sticky sidebar + content)
-
-### Styling Architecture
-- **No CSS framework** - Pure CSS with CSS variables
-- **Theme support** via CSS custom properties in `main.css`:
-  - Brand colors: `--charcoal`, `--warm`, `--cream`
-  - Theme vars: `--bg-primary`, `--text-primary`, etc.
-  - Tier colors: `--tier-explorer`, `--tier-voyager`, `--tier-pioneer`, `--tier-trailblazer`
-- **Dark mode** automatically via `prefers-color-scheme` media queries
-- **Mobile-first** responsive design with `@media (min-width: 768px)` breakpoints
-
-### JavaScript
-- `main.js` - Mobile menu toggle, smooth scrolling, click-outside handling
-- `playbook.js` - Sidebar section highlighting on scroll, mobile sidebar toggle
-
-## Brand Assets
-
-Located in `pathfinder-assets/`:
-- Logo variants (mark, lockup horizontal/stacked) in dark/white, multiple sizes
-- Favicons (16px, 32px, 128px)
-- Brand guidelines (HTML + PDF)
-
-## Configuration
-
-`_config.yml` contains site metadata, SEO settings, and organization info. The `jekyll-seo-tag` plugin handles meta tags automatically.
+Forms post to FormSubmit (`hello@rangeway.co`), the same service rangeway.co uses, and return visitors to `/thanks`.

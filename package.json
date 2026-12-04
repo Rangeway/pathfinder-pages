@@ -1,0 +1,26 @@
+{
+  "name": "pathfinder-pages",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.4",
+    "@fontsource/raleway": "^5.2.8",
+    "@fontsource/source-sans-3": "^5.2.9",
+    "astro": "^7.4.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.6.3"
+  },
+  "overrides": {
+    "yaml": "^2.8.3"
+  }
+}
