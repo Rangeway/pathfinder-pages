@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://pathfinder.rangeway.co',
+  site: 'https://pathfinderrewards.com',
   output: 'static',
   trailingSlash: 'ignore',
   build: {

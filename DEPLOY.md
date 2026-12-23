@@ -1,8 +1,8 @@
 # Deploy and operations
 
-Production domain: `https://pathfinder.rangeway.co`
+Production domain: `https://pathfinderrewards.com`
 
-Hosting: Rangeway Hostinger VPS at `72.60.71.39`, served by Nginx from `/var/www/pathfinder-pages/`.
+Hosting: the same Hostinger VPS as the Current Mile site, `72.60.71.39`, served by Nginx from `/var/www/pathfinder-pages/`.
 
 ## Deployment path
 
@@ -13,11 +13,12 @@ Hosting: Rangeway Hostinger VPS at `72.60.71.39`, served by Nginx from `/var/www
 
 ## DNS and TLS
 
-- Cloudflare A record: `pathfinder.rangeway.co` to `72.60.71.39`
-- Nginx configuration: `/etc/nginx/sites-available/pathfinder-pages`
-- Enabled link: `/etc/nginx/sites-enabled/pathfinder-pages`
-- Let's Encrypt certificate: `/etc/letsencrypt/live/pathfinder.rangeway.co/`
-- Certificate renewal: standard Certbot system renewal
+- Cloudflare A records, added at launch: `pathfinderrewards.com` and `www` to `72.60.71.39`, DNS only. `www` redirects to the main address.
+- Nginx configuration: `/etc/nginx/sites-available/pathfinderrewards`
+- Enabled link: `/etc/nginx/sites-enabled/pathfinderrewards`
+- Let's Encrypt certificate: `/etc/letsencrypt/live/pathfinderrewards.com/`
+- Certificate renewal: Certbot, webroot `/var/www/html`; it works once DNS points at the server
+- The repository is public. Do not push the Current Mile version before January 1, 2027.
 
 ## VPS deployment registration
 

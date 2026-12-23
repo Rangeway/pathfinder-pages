@@ -1,15 +1,16 @@
-/** Site-wide configuration for pathfinder.rangeway.co. */
+/** Site-wide configuration for pathfinderrewards.com. */
 export const SITE = {
   name: "Pathfinder Rewards",
   legalName: "Rangeway Energy, Inc.",
-  origin: "https://pathfinder.rangeway.co",
+  origin: "https://pathfinderrewards.com",
   description:
-    "Pathfinder Rewards is Rangeway's free loyalty program for EV drivers, in development with Nerava. Earn points when you charge and spend them on the stop.",
-  email: "hello@rangeway.co",
+    "Pathfinder Rewards is Current Mile's free membership for EV drivers, in development with Nerava. Earn points when you charge, and take them off your next one.",
+  email: "hello@currentmile.com",
   phone: "+16502002423",
   phoneDisplay: "(650) 200-2423",
   address: {
-    street: "2661 Market Street, STE 85787",
+    street: "2661 Market Street",
+    suite: "STE 85787",
     city: "San Francisco",
     region: "CA",
     postal: "94114",
@@ -18,18 +19,18 @@ export const SITE = {
 };
 
 export const LINKS = {
-  rangeway: "https://rangeway.co",
-  network: "https://rangeway.co/network",
-  contact: "https://rangeway.co/contact",
-  privacy: "https://rangeway.co/privacy",
-  terms: "https://rangeway.co/terms",
-  newsroom: "https://newsroom.rangeway.co",
+  currentMile: "https://currentmile.com",
+  network: "https://currentmile.com/network",
+  contact: "https://currentmile.com/contact",
+  privacy: "https://currentmile.com/privacy",
+  terms: "https://currentmile.com/terms",
+  newsroom: "https://newsroom.currentmile.com",
   nerava: "https://nerava.network",
-  bluesky: "https://bsky.app/profile/rangeway.co",
-  instagram: "https://instagram.com/RangewayEV",
-  linkedin: "https://www.linkedin.com/company/rangewayenergy",
-  x: "https://x.com/RangewayEV",
+  bluesky: "https://bsky.app/profile/currentmile.com",
+  instagram: "https://instagram.com/CurrentMileEV",
+  linkedin: "https://www.linkedin.com/company/currentmile",
+  x: "https://x.com/CurrentMileEV",
 } as const;
 
-/** FormSubmit endpoint used by the Rangeway site; notes arrive at hello@rangeway.co. */
-export const FORM_ACTION = "https://formsubmit.co/hello@rangeway.co";
+/** FormSubmit endpoint used by the Current Mile site; notes arrive at hello@currentmile.com. */
+export const FORM_ACTION = "https://formsubmit.co/hello@currentmile.com";
