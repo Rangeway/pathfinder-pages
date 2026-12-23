@@ -1,35 +1,32 @@
 ---
 import Base from "../layouts/Base.astro";
-import Photo from "../components/Photo.astro";
-import Arrow from "../components/Arrow.astro";
+import Pass from "../components/Pass.astro";
+import Receipt from "../components/Receipt.astro";
+import Places from "../components/Places.astro";
+import Nerava from "../components/Nerava.astro";
 import Updates from "../components/Updates.astro";
 ---
 
 <Base>
-<section><div class="hero nb"><Photo name="basecamp-blue-hour" w={1800} h={1195} sizes="100vw" eager alt="A Basecamp at blue hour with cars charging beneath a lit timber canopy and mountains beyond" position="50% 60%" />
-<div class="ht"><h1 class="hl">Rewards for the road ahead.</h1><p>Pathfinder Rewards is Rangeway's free loyalty program, in development now. Earn points every time you charge with us, then spend them on charging, coffee, and the rest of the stop.</p></div></div><nav class="bar two" aria-label="Start here"><a class="go" href="/how-it-works"><b>See how it works<Arrow /></b></a><a href="/tiers"><b>Membership tiers<Arrow /></b></a></nav></section>
+<section class="hero"><div class="c"><h1>Rewards for<br>the Road Ahead.</h1><p>Pathfinder Rewards is Current Mile's free membership, in development now. Earn points each time you charge, and take them off your next visit.</p><div class="go"><a class="btn" href="/how-it-works">See How It Works</a><a class="tl" href="/tiers">Membership Tiers</a></div></div><i class="wp" data-w></i></section>
 
-<section class="sec"><div class="w"><div class="ctr"><h2>Charging never needs an app. Pathfinder is the reward for coming back.</h2><p class="mut">Rangeway locations are planned to be app-free: plug in, tap a card, and go. Pathfinder sits on top of that visit. Join when you want to, and every stop after that starts to count.</p></div>
-<div class="c3 steps"><div><span class="n">01</span><h3>Plug in and pay</h3><p class="mut">Tap a card at the charger the way you would anywhere else. You never need an account or membership to charge.</p></div><div><span class="n">02</span><h3>Join on the spot</h3><p class="mut">Scan the code at the charger and sign in with Apple, Google, or your phone number. The session you're on counts toward your first points.</p></div><div><span class="n">03</span><h3>Earn, then spend</h3><p class="mut">Points post as soon as your session settles. Every 1,000 points is worth $10 toward a future charge or at participating businesses on site.</p></div></div>
-<figure class="wide"><Photo name="basecamp-cafe" w={1672} h={941} sizes="100vw" alt="Guests ordering coffee at the counter of a Basecamp cafe with timber ceilings and tall windows" position="50% 60%" /></figure></div></section>
 
-<section class="sec"><div class="panel"><div><h2>Watch your points add up while you charge.</h2><p>Pathfinder is designed to show your session and your points building in real time, right in your phone's browser. Nothing to download first.</p><ul class="pl"><li>A live view of the session, the energy delivered, and the points earned so far</li><li>An Apple Wallet or Google Wallet pass with your balance and member number</li><li>A welcome back by name the next time you plug in at any Rangeway location</li></ul><a class="ol" href="/how-it-works">How Pathfinder works</a></div>
-<figure><Photo name="lounge-window" w={1792} h={2240} alt="A coffee and a road map by the lounge window while a car charges outside" /></figure></div></section>
+<section class="how" id="how"><div class="ph" role="img" aria-label="Sample Pathfinder pass on a phone, showing 2,500 points worth $25 off charging and Voyager status"><div class="dev"><div class="scr"><div class="st"><span>9:41</span><span>Wallet</span></div><Pass /></div></div><p class="cap">Sample pass. Final design may change.</p></div>
+<div class="c lead"><h2>Charging Never Needs an App. Pathfinder Is the Reward for Coming Back</h2><p>Current Mile locations are planned to be app-free. Join when you want to, and every stop after that starts to count.</p></div>
+<div class="stops"><div class="stop s1"><i class="wp" data-w></i><div class="c"><h3>Plug In and Pay</h3><p>Tap a card at the charger the way you would anywhere else. You never need an account or membership to charge.</p></div></div><div class="stop s2"><i class="wp" data-w></i><div class="c"><h3>Join on the Spot</h3><p>Scan the code at the charger and sign in with Apple, Google, or your phone number.</p></div></div><div class="stop s3"><i class="wp" data-w></i><div class="c"><h3>Pay Less Next Time</h3><p>Points post once your session settles. Choose to have them applied automatically, and your card pays only what is left.</p></div></div></div></section>
 
-<section class="sec"><div class="w"><div class="ctr"><h2>Built around the way people actually travel.</h2><p class="mut">The program is shaped by how hotel and airline loyalty works at its best, then rebuilt for the twenty or thirty minutes you spend with us.</p></div>
-<div class="c3 six"><div><h3>Simple math</h3><p class="mut">Every 1,000 points is worth $10, whether you spend it on charging, coffee, or the rest of the stop.</p></div><div><h3>One balance, every location</h3><p class="mut">Points earned at one Rangeway location work at every other one, so a road trip builds a single balance.</p></div><div><h3>Spend it on the stop</h3><p class="mut">Use points toward charging or at participating cafes and shops on site, at the counter or in the store.</p></div><div><h3>Earned status</h3><p class="mut">Four tiers recognize how often you travel with us. Every member pays the same base charging rate, and status adds credits on top.</p></div><div><h3>We make it right</h3><p class="mut">If a visit goes wrong, our team can add points to your account the way the best hotels handle a rough stay.</p></div><div><h3>Bonuses and badges</h3><p class="mut">Planned extras for off-peak charging, first visits to new locations, and milestones along the way.</p></div></div></div></section>
 
-<section class="sec"><div class="w"><div class="ctr"><h2>Four ways to be recognized.</h2><p class="mut">Status is earned through charging sessions or energy delivered over a rolling twelve months. The top tier is by invitation.</p></div>
-<div class="tiers">
-<article class="tier t-explorer"><div class="tk"><span>Entry</span><i class="dot"></i></div><h3>Explorer</h3><p class="ln">Begins with your first qualifying session</p></article>
-<article class="tier t-voyager"><div class="tk"><span>Frequent</span><i class="dot"></i></div><h3>Voyager</h3><p class="ln">For drivers who stop with us often</p></article>
-<article class="tier t-pioneer"><div class="tk"><span>Elite</span><i class="dot"></i></div><h3>Pioneer</h3><p class="ln">For our most frequent travelers</p></article>
-<article class="tier dk t-trailblazer"><div class="tk"><span>By invitation</span><i class="dot"></i></div><h3>Trailblazer</h3><p class="ln">For members who shape the community</p></article>
-</div><div class="more"><a class="ol" href="/tiers">Compare tier benefits</a></div></div></section>
+<section class="val"><div class="c g"><div class="c im"><img src="/images/photos/car-window.webp" width="1500" height="1000" loading="lazy" alt="Golden hills at sunset seen through a car window" /><Receipt /></div><div class="tx"><h2>1,000 Points Is $10 Off</h2><p>It's the same value in every tier and at every location. Use your points on the next charge or save them for a longer trip. They don't expire.</p></div></div></section>
 
-<section class="pt"><div class="w"><div class="nv"><div class="mk"><img src="/images/partners/nerava.svg" width="58" height="58" alt="Nerava" /></div><div><h2>Built with Nerava.</h2><p class="mut">We're building Pathfinder with Nerava, a platform made for rewarding EV charging. Nerava verifies each charging session, keeps your points balance, and connects the program to the chargers and the businesses at each location. Rangeway designs the experience and decides the rewards.</p><a class="tl" href="/faq#nerava">More about how it works together</a></div></div></div></section>
+
+<section class="tr" id="tiers"><div class="c hd"><h2>The More You Travel, the More You Earn</h2><p>It works like the airline and hotel programs you already know. Points are yours to spend. Status recognizes how often you stop with us.</p></div>
+<div class="cl"><div class="ti"><i class="wp" data-w="t" data-turn=".val"></i><div class="c"><h3>Explorer</h3><p>Yours the day you join</p></div></div><div class="ti"><i class="wp" data-w="t"></i><div class="c"><h3>Voyager</h3><p>For drivers who stop with us often</p></div></div><div class="ti"><i class="wp" data-w="t"></i><div class="c"><h3>Pioneer</h3><p>For our most frequent travelers</p></div></div><div class="ti x"><i class="wp" data-w="t"></i><div class="c"><h3>Trailblazer</h3><p>Invited personally by Current Mile</p></div></div></div><a class="tl c" href="/tiers">Compare Tiers</a></section>
+
+
+<Places title="Your Points Work at Every Current Mile Location" text="Pathfinder is the loyalty program of Current Mile. There's one balance, wherever you stop." />
+
+
+<Nerava mode="out"><p>We're building Pathfinder with Nerava, a platform made for rewarding EV charging. Current Mile designs the experience and decides the rewards.</p><a class="tl" href="/faq#nerava">See How We Work Together</a><p class="ask">Run a cafe, shop, or hotel near a charger? <a href="/partners">Partner with Pathfinder</a>.</p></Nerava>
 
 <Updates />
-
-<section class="close"><h2>Run a business where drivers stop?</h2><p>Pathfinder helps cafes, shops, and hotels near a Rangeway location welcome EV guests and see what charging brings through the door.</p><div class="cta"><a class="sm" href="/partners">Partner with Pathfinder</a></div></section>
 </Base>
