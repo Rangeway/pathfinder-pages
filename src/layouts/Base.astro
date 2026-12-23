@@ -1,11 +1,10 @@
 ---
 import "@fontsource/raleway/600.css";
-import "@fontsource/raleway/700.css";
 import "@fontsource/source-sans-3/400.css";
 import "@fontsource/source-sans-3/600.css";
-import "../styles/global.css";
-import "../styles/pathfinder.css";
+import "../styles/road.css";
 import Header from "../components/Header.astro";
+import LogoSprite from "../components/LogoSprite.astro";
 import Footer from "../components/Footer.astro";
 import { SITE } from "../config";
 
@@ -16,9 +15,9 @@ interface Props {
 }
 
 const {
-  title = "Pathfinder Rewards · Rewards for the road ahead",
+  title = "Pathfinder Rewards · Rewards for the Road Ahead",
   description = SITE.description,
-  image = "/images/photos/basecamp-blue-hour-1800.webp",
+  image = "/images/og.jpg",
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
@@ -44,13 +43,14 @@ const jsonLd = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico?v=pf2" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=pf2" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=pf2" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#F5EBDD" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#232524" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#1B1E1C" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -67,13 +67,18 @@ const jsonLd = {
     <script is:inline src="https://tinylytics.app/embed/F1ERjyzsMeJ7md3L9Ldf.js" defer></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <div class="pg D">
-      <Header />
-      <main id="main">
+    <a class="skip" href="#content">Skip to Content</a>
+    <LogoSprite />
+    <Header />
+    <main id="main">
+      <svg id="road" aria-hidden="true"><path class="b"></path><path class="d"></path><circle id="car" r="9"></circle></svg>
+      <div id="content" tabindex="-1">
         <slot />
-      </main>
-      <Footer />
-    </div>
+      </div>
+    </main>
+    <Footer />
+    <script>
+      import "../scripts/road.js";
+    </script>
   </body>
 </html>
