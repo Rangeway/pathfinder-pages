@@ -1,0 +1,13 @@
+---
+// Closing section. The road ends at its dot.
+interface Props {
+  title: string;
+  text?: string;
+  stop?: string;
+  turn?: string;
+  drop?: boolean;
+}
+const { title, text, stop = "l", turn, drop = false } = Astro.props;
+---
+
+<section class:list={["su", { dp: drop }]}><i class="wp" data-w={stop} data-turn={turn}></i><div class="c"><h2>{title}</h2>{text && <p>{text}</p>}<div class="cta"><slot /></div></div></section>

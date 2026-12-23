@@ -1,0 +1,18 @@
+---
+// Where Pathfinder works: the three Current Mile formats, shown as photos with captions.
+import Photo from "./Photo.astro";
+interface Props {
+  title: string;
+  text: string;
+}
+const { title, text } = Astro.props;
+---
+
+<section class="places"><div class="c">
+  <div class="tx"><h2>{title}</h2><p>{text}</p></div>
+  <div class="pg3">
+    <figure><Photo name="trailhead-market" w={1672} h={941} sizes="(max-width: 980px) 50vw, 25vw" alt="An electric car charging at a Grove in front of a neighborhood market" position="66% 50%" /><figcaption><b>Grove.</b> Charging outside a business you'd stop at anyway.</figcaption></figure>
+    <figure><Photo name="waystation-lounge-day" w={1672} h={941} sizes="(max-width: 980px) 50vw, 30vw" alt="A Pavilion driver's lounge looking out on oak-covered hills" /><figcaption><b>Pavilion.</b> Unstaffed, with a driver's lounge and provisions.</figcaption></figure>
+    <figure><Photo name="basecamp-arrival" alt="Electric cars charging beneath a timber solar canopy beside a Reserve lounge, with mountains behind" /><figcaption><b>Reserve.</b> Staffed, with a cafe and driver's lounge. Voyager members and up get free drinks here.</figcaption></figure>
+  </div>
+</div></section>

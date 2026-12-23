@@ -1,0 +1,107 @@
+---
+// How Status Works: a hands-on example. Tier spacing is shortened for the demo and never shows real thresholds or earn rates.
+---
+
+<section class="stt" id="status"><div class="c">
+  <div class="hd"><h2>How Status Works</h2><p>Take a few charges and see where they lead.</p></div>
+  <div class="toy" data-toy>
+    <div class="tk" data-track>
+      <svg aria-hidden="true"><path class="d"></path><path class="b"></path><path class="f"></path></svg>
+      <span class="tn" data-stop="0"><i></i><b>Explorer</b></span>
+      <span class="tn" data-stop="1"><i></i><b>Voyager</b></span>
+      <span class="tn" data-stop="2"><i></i><b>Pioneer</b></span>
+      <span class="tn iv" data-stop="3"><i></i><b>Trailblazer</b><small>By Invitation</small></span>
+      <span class="car" data-car aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M13.5 2 5 13.5h5.5L9.5 22 19 10h-6z" fill="currentColor"></path></svg></span>
+    </div>
+    <div class="ctl">
+      <div class="say">
+        <p data-say aria-live="polite">You just joined. You're an Explorer from the first day.</p>
+        <div class="bts"><button class="btn" type="button" data-do="quick">Quick Charge</button><button class="btn" type="button" data-do="long">Long Charge</button><button class="btn gh" type="button" data-do="use" disabled>Use Points</button><button class="rs" type="button" data-do="reset">Start Over</button></div>
+      </div>
+      <div class="crd">
+        <div><small>Status</small><b data-tier>Explorer</b></div>
+        <div><small data-lab>Points Toward $10 Off</small><span class="gg"><i data-bar></i></span></div>
+      </div>
+    </div>
+  </div>
+  <p class="note">This example is sped up. Reaching each tier takes more charges than shown here, and a small minimum applies to each one.</p>
+</div></section>
+
+<script>
+  const toy = document.querySelector<HTMLElement>("[data-toy]");
+  if (toy) {
+    const q = <T extends Element>(s: string) => toy.querySelector(s) as T;
+    const track = q<HTMLElement>("[data-track]"), svg = q<SVGSVGElement>("[data-track]>svg"), car = q<HTMLElement>("[data-car]");
+    const road = q<SVGPathElement>("path.b"), fill = q<SVGPathElement>("path.f"), dash = q<SVGPathElement>("path.d");
+    const stops = [...toy.querySelectorAll<HTMLElement>("[data-stop]")];
+    const say = q<HTMLElement>("[data-say]"), tierEl = q<HTMLElement>("[data-tier]"), bar = q<HTMLElement>("[data-bar]"), lab = q<HTMLElement>("[data-lab]");
+    const use = q<HTMLButtonElement>('[data-do="use"]');
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    const NAMES = ["Explorer", "Voyager", "Pioneer"], PER = 3, MAX = PER * 2, FASTER = [1, 1.4, 1.8];
+    const START = "You just joined. You're an Explorer from the first day.";
+    const TIPS = [
+      "Every guest pays the same rate. Status adds points, never a different price.",
+      "Bonuses, like bringing a friend, move you along too.",
+      "Points don't expire, so there's no rush to use them.",
+    ];
+    let count = 0, pts = 0, tip = 0, seen: Record<string, boolean> = {}, cur = 0, len = 0, raf = 0;
+    let at: number[] = [0, 0, 0];
+
+    const build = () => {
+      const w = track.clientWidth, h = track.clientHeight, small = w < 620;
+      const top = small ? 70 : 80, base = h - (small ? 44 : 54), pad = 13;
+      const X = [pad, w * (small ? 0.31 : 0.32), w * (small ? 0.62 : 0.65), w - pad];
+      const Y = [0, 1, 2, 3].map((i) => base - ((base - top) * i) / 3);
+      const seg = (i: number) => { const m = (X[i] + X[i + 1]) / 2; return `C${m + (X[i + 1] - X[i]) * 0.22},${Y[i]} ${m - (X[i + 1] - X[i]) * 0.02},${Y[i + 1]} ${X[i + 1]},${Y[i + 1]}`; };
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      const d = `M${X[0]},${Y[0]}${seg(0)}${seg(1)}`;
+      road.setAttribute("d", `M${X[0]},${Y[0]}${seg(0)}`);
+      const first = road.getTotalLength();
+      road.setAttribute("d", d); fill.setAttribute("d", d);
+      dash.setAttribute("d", `M${X[2]},${Y[2]}${seg(2)}`);
+      len = fill.getTotalLength(); at = [0, first, len];
+      fill.style.strokeDasharray = `${len} ${len}`;
+      stops.forEach((s, i) => { s.style.left = `${X[i]}px`; s.style.top = `${Y[i]}px`; });
+      cur = goal(); draw();
+    };
+    const goal = () => { const t = Math.min(2, Math.floor(count / PER)); return t === 2 ? len : at[t] + ((at[t + 1] - at[t]) * (count % PER)) / PER; };
+    const draw = () => {
+      fill.style.strokeDashoffset = String(len - cur);
+      const p = fill.getPointAtLength(cur);
+      car.style.transform = `translate(${p.x}px,${p.y}px)`;
+      stops.forEach((s, i) => s.classList.toggle("on", i < 3 && cur >= at[i] - 2));
+    };
+    const step = () => { const g = goal(); cur += (g - cur) * 0.09; if (Math.abs(g - cur) < 0.5) cur = g; draw(); raf = cur === g ? 0 : requestAnimationFrame(step); };
+    const move = () => { if (still.matches) { cur = goal(); draw(); } else if (!raf) raf = requestAnimationFrame(step); };
+    const show = (text: string) => {
+      say.textContent = text;
+      const t = Math.min(2, Math.floor(count / PER)), ready = Math.floor(pts / 100);
+      tierEl.textContent = NAMES[t];
+      bar.style.width = `${ready ? 100 : pts}%`;
+      lab.textContent = ready ? `$${ready * 10} Off, Ready to Use` : "Points Toward $10 Off";
+      use.disabled = !ready;
+      move();
+    };
+    const once = (k: string) => (seen[k] ? false : (seen[k] = true));
+    toy.addEventListener("click", (event) => {
+      const act = (event.target as HTMLElement).closest<HTMLElement>("[data-do]")?.dataset.do;
+      if (!act) return;
+      if (act === "reset") { count = 0; pts = 0; tip = 0; seen = {}; return show(START); }
+      if (act === "use") { pts -= 100; if (pts < 100) q<HTMLButtonElement>('[data-do="quick"]').focus({ preventScroll: true }); return show("That's $10 off your next charge. Your points went down. Your status stayed right where it was."); }
+      const before = Math.min(2, Math.floor(count / PER));
+      const had = pts >= 100;
+      pts += (act === "long" ? 36 : 18) * FASTER[before];
+      const topped = count >= MAX;
+      count = Math.min(MAX, count + 1);
+      const now = Math.min(2, Math.floor(count / PER));
+      if (now > before) return show(now === 1 ? "Welcome to Voyager. The same charge now earns points faster." : "You made Pioneer. Points add up faster still, and you earned every step.");
+      if (topped && once("top")) return show("Pioneer is the highest tier you can earn. Trailblazer comes by invitation.");
+      if (act === "long" && once("long")) return show("A long charge earns more points. It moves you just as far as a quick one.");
+      if (act === "quick" && once("quick")) return show("A quick charge counts in full. It moves you just as far as a long one.");
+      if (!had && pts >= 100 && once("ready")) return show("You have $10 to use. Take it off a charge now, or save it for a longer trip.");
+      show(TIPS[tip++ % TIPS.length]);
+    });
+    new ResizeObserver(build).observe(track);
+    build();
+  }
+</script>
