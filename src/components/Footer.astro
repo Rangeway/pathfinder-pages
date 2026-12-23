@@ -1,5 +1,6 @@
 ---
 import Logo from "./Logo.astro";
+import NeravaMark from "./NeravaMark.astro";
 import CurrentMile from "./CurrentMile.astro";
 import { SITE, LINKS } from "../config";
 
@@ -10,7 +11,7 @@ const year = new Date().getFullYear();
   <div class="fo">
     <div>
       <a class="pl" href="/" aria-label="Pathfinder Rewards Home"><Logo /></a>
-      <a class="cmb" href={LINKS.currentMile} aria-label="A loyalty program by Current Mile">A loyalty program by <CurrentMile /></a>
+      <p class="by cmb">From <a href={LINKS.currentMile} aria-label="Current Mile"><CurrentMile /></a> and <a href="https://nerava.network/" target="_blank" rel="noopener noreferrer" aria-label="Nerava"><NeravaMark /></a></p>
       <address>{SITE.address.street}, {SITE.address.suite}<br />{SITE.address.city}, {SITE.address.region} {SITE.address.postal}<br /><a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a><br /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></address>
     </div>
     <nav aria-labelledby="f1"><h3 id="f1">Program</h3><a href="/how-it-works">How It Works</a><a href="/tiers">Tiers</a><a href="/partners">Partners</a><a href="/faq">FAQ</a></nav>
